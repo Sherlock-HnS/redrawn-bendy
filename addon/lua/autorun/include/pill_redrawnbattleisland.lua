@@ -757,6 +757,7 @@ else
                 end
 
                 local cam = ent:GetAttachment(ent:LookupAttachment('camera'))
+                if not cam then return end
 
                 ply:AddFlags(FL_NOTARGET)
                 ply:Freeze(true)
@@ -1009,6 +1010,7 @@ else
             end
 
             button.DoClick = function()
+                if not IsValid(tv) then return end
                 surface.PlaySound("gentoi/anologhorror/locust/camerachance.wav")
                 if currentTV ~= tv then
                     currentTV = tv
